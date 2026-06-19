@@ -1,0 +1,1040 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:14px;color:#222;background:#f7f7f5}
+.app{max-width:960px;margin:0 auto;padding:24px 16px}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:#fff;border-bottom:1px solid #e0e0d8;margin-bottom:0;font-size:11px;color:#888}
+.brand-bar .brand{font-weight:600;color:#3b6d11;font-size:12px}
+.brand-bar .disclaimer-top{font-size:10px;color:#ba7517}
+.notice-box{background:#faeeda;border:1px solid #f0c070;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:12px;line-height:1.8;color:#7a4f00}
+.notice-box b{color:#3b6d11}
+.footer-bar{background:#f0f0ee;border-top:1px solid #ddd;border-radius:0 0 12px 12px;padding:10px 16px;font-size:10px;color:#888;line-height:1.7;margin-top:4px}
+.footer-bar b{color:#3b6d11}
+.header{text-align:center;margin-bottom:24px}
+.header h1{font-size:20px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.header p{font-size:12px;color:#999}
+.stepbar{display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.si{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border:2px solid #ddd;background:#fff;color:#bbb;transition:all .3s}
+.sc.active{border-color:#3b6d11;background:#3b6d11;color:#fff}
+.sc.done{border-color:#639922;background:#639922;color:#fff}
+.sl{font-size:10px;color:#aaa;white-space:nowrap}
+.sl.active{color:#3b6d11;font-weight:600}
+.sline{width:44px;height:2px;background:#ddd;margin-bottom:13px}
+.sline.done{background:#639922}
+.card{background:#fff;border-radius:12px;border:0.5px solid #e0e0d8;padding:22px;margin-bottom:18px}
+.card h2{font-size:14px;font-weight:600;margin-bottom:14px;color:#1a1a1a;display:flex;align-items:center;gap:8px}
+.stag{font-size:10px;background:#eaf3de;color:#3b6d11;padding:2px 8px;border-radius:12px;font-weight:500}
+.mat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mat-btn{border:1.5px solid #e0e0d8;border-radius:10px;padding:13px 12px;cursor:pointer;background:#fff;text-align:left;transition:all .2s;display:flex;flex-direction:column;gap:3px;width:100%}
+.mat-btn:hover{border-color:#97c459;background:#f4fbec}
+.mat-btn.sel{border-color:#3b6d11;background:#eaf3de}
+.mn{font-size:13px;font-weight:600;color:#1a1a1a}
+.ms{font-size:11px;color:#888}
+.mw{font-size:12px;color:#3b6d11;font-weight:500}
+.type-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.type-btn{border:1.5px solid #e0e0d8;border-radius:10px;padding:8px 5px;cursor:pointer;background:#fff;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}
+.type-btn:hover{border-color:#97c459;background:#f4fbec}
+.type-btn.sel{border-color:#3b6d11;background:#eaf3de}
+.type-btn svg{width:58px;height:42px}
+.tn{font-size:10px;color:#888}
+.tname{font-size:10px;font-weight:600;color:#1a1a1a;line-height:1.3}
+.slabel{font-size:11px;color:#aaa;margin:12px 0 6px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.ig2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.ig4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.igrp{display:flex;flex-direction:column;gap:3px}
+.igrp label{font-size:11px;color:#666;font-weight:500}
+.igrp input,.igrp select{height:34px;border:0.5px solid #ddd;border-radius:8px;padding:0 9px;font-size:12px;outline:none;background:#fafaf8;width:100%}
+.igrp input:focus,.igrp select:focus{border-color:#639922}
+.iunit{font-size:10px;color:#aaa;margin-top:1px}
+.subsec{background:#fafaf8;border:0.5px solid #e8e8e0;border-radius:10px;padding:14px;margin-bottom:12px}
+.subsec h4{font-size:12px;font-weight:600;color:#444;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{font-size:10px;background:#eaf3de;color:#3b6d11;padding:1px 7px;border-radius:10px;font-weight:500}
+.badge-blue{font-size:10px;background:#e6f1fb;color:#185fa5;padding:1px 7px;border-radius:10px;font-weight:500}
+.notemini{font-size:11px;color:#888;line-height:1.6;margin-bottom:8px}
+.notewarn{background:#faeeda;border-radius:8px;padding:8px 12px;font-size:11px;color:#ba7517;line-height:1.7;margin-top:6px}
+.plateinfo{background:#f4fbec;border:0.5px solid #c0dd97;border-radius:8px;padding:9px 12px;font-size:12px;color:#3b6d11;margin-bottom:10px}
+.divider{height:1px;background:#eee;margin:16px 0}
+.btn-row{display:flex;gap:9px;margin-top:18px}
+.btn{height:38px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;padding:0 20px;transition:all .2s}
+.bpri{background:#3b6d11;color:#fff}.bpri:hover{background:#27500a}
+.bgray{background:#fff;color:#666;border:1.5px solid #ddd}.bgray:hover{background:#f0f0ee}
+.bprint{background:#185fa5;color:#fff}.bprint:hover{background:#0c447c}
+.hidden{display:none}
+.path-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:500;padding:9px 14px;border:1.5px solid #ddd;border-radius:8px;background:#fff;transition:all .2s;user-select:none}
+.path-label input{width:15px;height:15px;accent-color:#3b6d11;flex-shrink:0}
+.path-label span{font-size:10px;color:#888;font-weight:400}
+.path-label.on-a{border-color:#3b6d11;background:#eaf3de}
+.path-label.on-b{border-color:#185fa5;background:#e6f1fb}
+.rbox{background:#f4fbec;border:1px solid #c0dd97;border-radius:10px;padding:18px;margin-top:4px}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.ritem{background:#fff;border-radius:8px;padding:10px 12px;border:0.5px solid #c0dd97}
+.rl{font-size:10px;color:#639922;font-weight:500;margin-bottom:3px}
+.rv{font-size:16px;font-weight:600;color:#1a1a1a}
+.ru{font-size:11px;color:#888;margin-left:3px}
+.rsub{font-size:10px;color:#888;margin-top:1px}
+.rsec{margin-bottom:14px}
+.rsec h3{font-size:11px;color:#3b6d11;font-weight:600;margin-bottom:7px;border-bottom:1px solid #c0dd97;padding-bottom:3px}
+.fbox{background:#fff;border:0.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:11px;color:#555;line-height:2;font-family:monospace}
+.judge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600}
+.ok{background:#eaf3de;color:#3b6d11}
+.ng{background:#fcebeb;color:#a32d2d}
+.warn{font-size:11px;color:#ba7517;background:#faeeda;border-radius:6px;padding:7px 10px;margin-top:6px}
+.recbox{background:#e6f1fb;border:1px solid #85b7eb;border-radius:10px;padding:16px;margin-bottom:12px}
+.recbox h3{font-size:12px;font-weight:600;color:#185fa5;margin-bottom:10px}
+.recrow{margin-bottom:6px;font-size:12px;line-height:1.6}
+@media print{
+  body{background:#fff}
+  .btn-row,.stepbar,.no-print{display:none!important}
+  .card{border:1px solid #ccc;page-break-inside:avoid;margin-bottom:12px}
+  .brand-bar{position:fixed;top:0;left:0;right:0;border-bottom:1px solid #ccc;background:#fff;z-index:999}
+  .print-footer{display:block!important}
+  .app{padding:48px 16px 16px}
+  .notice-box{border:1px solid #ccc}
+  .step1,.step2,.step3{display:none!important}
+}
+.print-footer{display:none;font-size:10px;color:#888;text-align:center;margin-top:20px;padding-top:10px;border-top:1px solid #ddd;line-height:1.8}
+</style>
+
+<div class="brand-bar">
+  <div class="brand">더모이건축사사무소 캐노피 부재 계산기 &nbsp;|&nbsp; by SY H · THEMOIARC Architects</div>
+  <div class="disclaimer-top">※ 본 계산은 참고용이며 실제 설계는 반드시 구조기술사와 협의하여 진행하십시오</div>
+</div>
+
+<div class="app">
+  <div class="notice-box no-print">
+    <b>📌 사용 전 반드시 확인하세요</b><br>
+    본 프로그램은 <b>더모이건축사사무소 (THEMOIARC Architects) · SY H</b>이 제작한 캐노피 부재 1차 검토용 도구입니다.<br>
+    ① 본 계산 결과는 <b>참고용</b>이며, 실제 시공에 적용하기 위해서는 반드시 <b>구조기술사의 검토 및 날인</b>을 받아야 합니다.<br>
+    ② 본 프로그램 제작자 및 더모이건축사사무소는 본 계산 결과로 인한 <b>어떠한 법적 책임도 지지 않습니다.</b><br>
+    ③ <b>풍하중 및 적설하중</b>은 KBC 기준 지역별 기본값을 제공하나, 실제 현장의 지형·건물형태·노출조건에 따라 <b>사용자가 별도로 가중치 계산</b>하여 적용하여야 합니다.
+  </div>
+
+  <div class="header">
+    <h1>캔틸레버 캐노피 부재 계산기</h1>
+    <p>건축설계자용 · 서울 지역 표준하중 · 주부재/용접 병행 검토</p>
+  </div>
+
+<div class="stepbar">
+  <div class="si"><div class="sc active" id="sc1">1</div><div class="sl active" id="sl1">재료</div></div>
+  <div class="sline" id="ln1"></div>
+  <div class="si"><div class="sc" id="sc2">2</div><div class="sl" id="sl2">형태·치수</div></div>
+  <div class="sline" id="ln2"></div>
+  <div class="si"><div class="sc" id="sc3">3</div><div class="sl" id="sl3">하중·부재</div></div>
+  <div class="sline" id="ln3"></div>
+  <div class="si"><div class="sc" id="sc4">4</div><div class="sl" id="sl4">결과</div></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="card" id="step1">
+  <h2><span class="stag">STEP 1</span> 캐노피 플레이트 재료 선택</h2>
+  <div class="mat-grid" id="matGrid"></div>
+  <div class="btn-row">
+    <button class="btn bpri" id="btn1next">다음 →</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="step2">
+  <h2><span class="stag">STEP 2</span> 캐노피 형태 선택 및 치수 입력</h2>
+
+  <div class="slabel">상부지지형</div><div class="type-grid" id="tg1"></div>
+  <div class="slabel" style="margin-top:12px">하부지지형</div><div class="type-grid" id="tg2"></div>
+  <div class="slabel" style="margin-top:12px">추가 유형</div><div class="type-grid" id="tg3"></div>
+
+  <div class="divider"></div>
+
+  <!-- 유리 프레임 -->
+  <div id="glassSection" class="hidden">
+    <div class="subsec">
+      <h4>유리 프레임 설정 <span class="badge">유리 재료 선택 시</span></h4>
+      <div style="display:flex;gap:10px;margin-bottom:12px">
+        <button class="btn bpri" id="frameOnBtn" style="height:32px;font-size:12px">프레임 있음</button>
+        <button class="btn bgray" id="frameOffBtn" style="height:32px;font-size:12px">프레임리스</button>
+      </div>
+      <div id="frameSizeDiv">
+        <div class="ig4">
+          <div class="igrp"><label>프레임 재질</label>
+            <select id="frameMat">
+              <option value="al6063">알루미늄 6063-T5</option>
+              <option value="al6061">알루미늄 6061-T6</option>
+              <option value="sts304">STS 304</option>
+              <option value="ss275">SS275</option>
+            </select>
+          </div>
+          <div class="igrp"><label>폭 B (mm)</label><input type="number" id="frB" value="60" min="20" max="200"></div>
+          <div class="igrp"><label>높이 H (mm)</label><input type="number" id="frH" value="80" min="20" max="300"></div>
+          <div class="igrp"><label>두께 t (mm)</label><input type="number" id="frT" value="4" min="1" max="20"></div>
+        </div>
+        <div class="ig">
+          <div class="igrp"><label>프레임 간격 (mm)</label><input type="number" id="frSpacing" value="600" min="100" max="2000"></div>
+          <div class="igrp"><label>프레임 방향</label>
+            <select id="frDir">
+              <option value="perp">돌출방향</option>
+              <option value="para">폭방향</option>
+              <option value="both">격자형</option>
+            </select>
+          </div>
+          <div class="igrp"><label>에지 클리어런스 (mm)</label><input type="number" id="frEdge" value="10" min="5" max="30"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 플레이트 치수 -->
+  <div class="slabel">플레이트 기본 치수</div>
+  <div class="ig">
+    <div class="igrp"><label>W — 폭 (mm)</label><input type="number" id="W" value="1500" min="200" max="10000"></div>
+    <div class="igrp"><label>D — 돌출 (mm)</label><input type="number" id="D" value="1200" min="200" max="8000"></div>
+    <div class="igrp"><label>TH — 플레이트 두께 (mm)</label><input type="number" id="TH" value="12" min="4" max="50"></div>
+  </div>
+  <div class="plateinfo hidden" id="plateInfo"></div>
+
+  <!-- 베이스 플레이트 -->
+  <div class="slabel">부착면 구성 — 벽면 베이스 플레이트 (BP)</div>
+  <div class="subsec">
+    <h4>BP 치수 <span class="badge">규격 입력</span></h4>
+    <div class="notemini">캐노피와 벽체 접합부에 설치하는 보강용 베이스 플레이트. 앵커 또는 용접으로 반력을 벽체에 전달합니다.</div>
+    <div class="ig4">
+      <div class="igrp"><label>BP-H 높이 (mm)</label><input type="number" id="bpH" value="200" min="50" max="600"></div>
+      <div class="igrp"><label>BP-W 폭 (mm)</label><input type="number" id="bpW" value="150" min="50" max="400"></div>
+      <div class="igrp"><label>BP-T 두께 (mm)</label><input type="number" id="bpT" value="12" min="6" max="40"></div>
+      <div class="igrp"><label>BP 수량 (개)</label><input type="number" id="bpN" value="2" min="1" max="20"></div>
+    </div>
+  </div>
+
+  <!-- 케미컬 앵커 -->
+  <div class="subsec">
+    <h4>케미컬 앵커 설정 <span class="badge-blue">BP 벽체 부착</span></h4>
+    <div class="notemini">BP 1개당 앵커 수와 규격을 입력합니다.</div>
+    <div class="ig4">
+      <div class="igrp"><label>앵커 직경</label>
+        <select id="anchorDia">
+          <option value="10">M10</option><option value="12">M12</option>
+          <option value="16" selected>M16</option><option value="20">M20</option>
+          <option value="24">M24</option><option value="30">M30</option>
+        </select>
+      </div>
+      <div class="igrp"><label>앵커 등급</label>
+        <select id="anchorGrade">
+          <option value="400">4.8급 (fu 400)</option>
+          <option value="800" selected>8.8급 (fu 800)</option>
+          <option value="1040">10.9급 (fu 1040)</option>
+          <option value="550">STS 316 (fu 550)</option>
+        </select>
+      </div>
+      <div class="igrp"><label>BP당 앵커 수</label>
+        <select id="anchorPerBP">
+          <option value="2">2개</option><option value="4" selected>4개</option>
+          <option value="6">6개</option><option value="8">8개</option>
+        </select>
+      </div>
+      <div class="igrp"><label>정착 깊이 (mm)</label><input type="number" id="anchorDepth" value="120" min="50" max="300"></div>
+    </div>
+    <div class="ig">
+      <div class="igrp"><label>앵커 간격 s (mm)</label><input type="number" id="anchorSpacing" value="80" min="30" max="300"></div>
+      <div class="igrp"><label>단부 거리 e (mm)</label><input type="number" id="anchorEdge" value="50" min="20" max="200"></div>
+      <div class="igrp"><label>콘크리트 fck (MPa)</label>
+        <select id="fck">
+          <option value="21">21 (C21)</option><option value="24" selected>24 (C24)</option>
+          <option value="27">27 (C27)</option><option value="30">30 (C30)</option>
+        </select>
+      </div>
+    </div>
+    <div class="notewarn" id="anchorMinNote"></div>
+  </div>
+
+  <!-- 지지 부재 -->
+  <div class="slabel">지지 부재 설정</div>
+  <div class="subsec">
+    <h4>경사 지지 부재</h4>
+    <div class="ig">
+      <div class="igrp"><label>지지 부재 수 (개)</label><input type="number" id="nSup" value="2" min="1" max="10"></div>
+      <div class="igrp"><label>지지 부재 형식</label>
+        <select id="suppType">
+          <option value="wire">와이어 (Wire rope)</option>
+          <option value="rod">경사봉 (Round Rod)</option>
+          <option value="tube">경사 각형강관</option>
+          <option value="fplate">경사 판형 (Flat Plate)</option>
+          <option value="hbeam">경사 H형강</option>
+        </select>
+      </div>
+      <div class="igrp"><label>경사각 θ (°)</label><input type="number" id="theta" value="45" min="15" max="80"></div>
+    </div>
+    <div class="ig" id="suppFields"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn bgray" id="btn2prev">← 이전</button>
+    <button class="btn bpri" id="btn2next">다음 →</button>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="card hidden" id="step3">
+  <h2><span class="stag">STEP 3</span> 하중 조건 및 부재 설정</h2>
+
+  <div class="slabel">서울 지역 표준 하중 (KBC 2022)</div>
+  <div class="ig2">
+    <div class="igrp"><label>지역 구분</label>
+      <select id="seoulZone">
+        <option value="c1">서울 일반지역 (중구·종로·강남 등)</option>
+        <option value="c2">서울 한강변 (마포·여의도·잠실 등)</option>
+        <option value="c3">서울 산지 근접 (도봉·노원·관악 등)</option>
+        <option value="c4">서울 고층 밀집 CBD</option>
+        <option value="custom">직접 입력</option>
+      </select>
+    </div>
+    <div class="igrp"><label>노출 범주</label>
+      <select id="exposure">
+        <option value="B">B — 도심</option>
+        <option value="C">C — 교외</option>
+        <option value="D">D — 해안·평탄</option>
+      </select>
+    </div>
+  </div>
+  <div class="plateinfo" id="zoneNote" style="margin-bottom:10px"></div>
+  <div class="ig4">
+    <div class="igrp"><label>고정하중 DL (자동)</label><input type="number" id="DLshow" value="0.50" readonly style="background:#f0f0ee;color:#888"><div class="iunit">kN/m²</div></div>
+    <div class="igrp"><label>활하중 LL</label><input type="number" id="LL" value="0.50" step="0.05"><div class="iunit">kN/m²</div></div>
+    <div class="igrp"><label>풍하중 WL</label><input type="number" id="WL" value="0.80" step="0.05"><div class="iunit">kN/m²</div></div>
+    <div class="igrp"><label>적설하중 SL</label><input type="number" id="SL" value="0.50" step="0.05"><div class="iunit">kN/m²</div></div>
+  </div>
+
+  <div class="slabel">구조 재료 조건</div>
+  <div class="ig">
+    <div class="igrp"><label>강재 항복강도 Fy</label>
+      <select id="Fy">
+        <option value="235">SS235 — 235 MPa</option>
+        <option value="275" selected>SS275 — 275 MPa</option>
+        <option value="325">SM355 — 325 MPa</option>
+        <option value="380">HSA800 — 380 MPa</option>
+      </select>
+    </div>
+    <div class="igrp"><label>탄성계수 E (MPa)</label><input type="number" id="E" value="205000" readonly style="background:#f0f0ee;color:#888"></div>
+    <div class="igrp"><label>허용처짐 기준</label>
+      <select id="deflLim">
+        <option value="250">L/250 일반</option>
+        <option value="300">L/300 정밀</option>
+        <option value="360" selected>L/360 마감재</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 하중 전달 방식 -->
+  <div class="slabel">하중 전달 방식 선택</div>
+  <div class="subsec">
+    <h4>구조 경로 <span class="badge">1개 이상 선택</span></h4>
+    <div class="notemini">두 경로를 모두 선택하면 병행 검토합니다.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <label class="path-label" id="lblA">
+        <input type="checkbox" id="pathA" checked>
+        경로 A — 주부재 경유
+        <span>플레이트 → 주부재(빔) → BP → 앵커</span>
+      </label>
+      <label class="path-label" id="lblB">
+        <input type="checkbox" id="pathB">
+        경로 B — BP 직접 용접
+        <span>플레이트/프레임 → BP(용접) → 앵커</span>
+      </label>
+    </div>
+    <div style="font-size:11px;color:#888;background:#f4f4f0;border-radius:6px;padding:8px 12px;line-height:1.8">
+      <b style="color:#3b6d11">경로 A 적합:</b> 와이어형·프레임형·트러스형·행거빔형·로드지지형 등<br>
+      <b style="color:#185fa5">경로 B 적합:</b> 벽지지형·박스형·상부플레이트형·파이프지지형 등
+    </div>
+  </div>
+
+  <!-- 경로 A: 주부재 -->
+  <div id="secPathA">
+    <div class="slabel">경로 A — 주부재 단면</div>
+    <div class="subsec">
+      <h4>부재 형식 <span class="badge">직접 선택</span></h4>
+      <div class="ig2" style="margin-bottom:10px">
+        <div class="igrp"><label>부재 형식</label>
+          <select id="beamType">
+            <option value="auto">자동 산정 (H형강 추천)</option>
+            <option value="hbeam">H형강</option>
+            <option value="channel">C형강</option>
+            <option value="tube_rect">각형강관 (RHS)</option>
+            <option value="tube_circ">원형강관 (CHS)</option>
+            <option value="angle">앵글 (L형)</option>
+            <option value="flatbar">플랫바</option>
+          </select>
+        </div>
+        <div class="igrp"><label>부재 방향</label>
+          <select id="beamDir">
+            <option value="cantilever">캔틸레버 (돌출방향)</option>
+            <option value="spanning">폭방향 스팬</option>
+          </select>
+        </div>
+      </div>
+      <div id="beamFields" class="ig"></div>
+    </div>
+  </div>
+
+  <!-- 경로 B: 용접부 -->
+  <div id="secPathB" class="hidden">
+    <div class="slabel">경로 B — BP 용접부 검토</div>
+    <div class="subsec">
+      <h4>용접 설정 <span class="badge-blue">직접 용접</span></h4>
+      <div class="notemini">플레이트 또는 프레임이 베이스 플레이트에 직접 용접될 때의 용접부를 검토합니다.</div>
+      <div class="ig">
+        <div class="igrp"><label>용접 형식</label>
+          <select id="weldType">
+            <option value="fillet">필릿 용접 (Fillet)</option>
+            <option value="butt">맞대기 용접 (완전용입)</option>
+          </select>
+        </div>
+        <div class="igrp"><label>목두께 a (mm)</label><input type="number" id="weldA" value="6" min="3" max="20"></div>
+        <div class="igrp"><label>유효 용접 길이 lw (mm)</label><input type="number" id="weldL" value="150" min="30" max="1000"></div>
+      </div>
+      <div class="ig2">
+        <div class="igrp"><label>용접 강재 fu</label>
+          <select id="weldFu">
+            <option value="400">SM400/SS275 — 400 MPa</option>
+            <option value="490" selected>SM490 — 490 MPa</option>
+            <option value="570">SM570 — 570 MPa</option>
+          </select>
+        </div>
+        <div class="igrp"><label>용접 줄수</label><input type="number" id="weldN" value="2" min="1" max="8"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 벽체 조건 -->
+  <div class="slabel">벽체 및 환경 조건</div>
+  <div class="ig">
+    <div class="igrp"><label>벽체 구조</label>
+      <select id="wallType">
+        <option value="rc">RC 콘크리트 (≥200mm)</option>
+        <option value="rcThin">RC 콘크리트 (≤150mm)</option>
+        <option value="brick">조적 벽</option>
+        <option value="steel">철골 기둥·보</option>
+        <option value="alc">ALC 패널</option>
+      </select>
+    </div>
+    <div class="igrp"><label>앵커 가능 여부</label>
+      <select id="anchorAvail">
+        <option value="yes">가능 (케미컬/확장 앵커)</option>
+        <option value="limited">제한적</option>
+        <option value="no">불가 (용접 전용)</option>
+      </select>
+    </div>
+    <div class="igrp"><label>환경 조건</label>
+      <select id="projEnv">
+        <option value="outdoor">옥외 노출</option>
+        <option value="semi">반옥외</option>
+        <option value="indoor">실내</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn bgray" id="btn3prev">← 이전</button>
+    <button class="btn bpri" id="btn3calc">계산하기 →</button>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="card hidden" id="step4">
+  <h2><span class="stag">STEP 4</span> 계산 결과 및 보고서</h2>
+  <div id="resultContent"></div>
+
+  <div class="footer-bar">
+    <b>더모이건축사사무소 (THEMOIARC Architects) · by SY H</b> · 캐노피 부재 계산기<br>
+    ⚠ 본 계산 결과는 참고용이며, 실제 구조 설계는 반드시 구조기술사의 검토를 받아야 합니다.<br>
+    ⚠ 풍하중·적설하중은 현장 조건에 따라 사용자가 별도 가중치를 산정하여 적용하십시오.<br>
+    본 프로그램 제작자 및 더모이건축사사무소는 본 계산 결과에 대한 어떠한 법적 책임도 지지 않습니다.
+  </div>
+
+  <div class="print-footer">
+    더모이건축사사무소 (THEMOIARC Architects) · by SY H · 캐노피 부재 계산기<br>
+    본 계산은 참고용이며 실제 설계는 구조기술사와 협의 후 진행하십시오. 풍하중·적설하중은 현장 조건에 따라 별도 가중치 산정 필요.<br>
+    제작자 및 더모이건축사사무소는 본 계산 결과에 대한 법적 책임을 지지 않습니다.
+  </div>
+
+  <div class="btn-row">
+    <button class="btn bgray" id="btn4prev">← 수정</button>
+    <button class="btn bprint" id="btnPrint">🖨 인쇄 / PDF</button>
+    <button class="btn" style="background:#27500a;color:#fff" id="btnDownload">⬇ HTML 다운로드</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── 상태 ── */
+var ST={mat:null,matW:0,matName:'',density:2500,isGlass:false,hasFrame:true,typeId:null,typeName:''};
+
+/* ── 데이터 ── */
+var MATS=[
+  {id:'tempered',w:0.50,name:'강화유리',sub:'Tempered Glass · 12~19mm',wlabel:'자중 0.50 kN/m²',density:2500,isGlass:true},
+  {id:'laminated',w:0.60,name:'접합유리',sub:'Laminated Glass · PVB 접합',wlabel:'자중 0.60 kN/m²',density:2500,isGlass:true},
+  {id:'sts',w:0.15,name:'스테인레스 패널',sub:'STS 304 · t=1.5~2.0mm',wlabel:'자중 0.15 kN/m²',density:7850,isGlass:false},
+  {id:'galv',w:0.10,name:'아연도철판 분체소부도장',sub:'Galvanized + Powder Coat',wlabel:'자중 0.10 kN/m²',density:7850,isGlass:false}
+];
+var TYPES=[
+  {id:1,name:'와이어형',cat:1,key:'wire'},{id:2,name:'프레임형',cat:1,key:'frame'},{id:3,name:'상부플레이트형',cat:1,key:'topplate'},
+  {id:4,name:'벽지지형',cat:2,key:'wall'},{id:5,name:'파이프지지형',cat:2,key:'pipe'},
+  {id:6,name:'캔틸레버 박스형',cat:3,key:'box'},{id:7,name:'로드 지지형',cat:3,key:'rod'},{id:8,name:'트러스형',cat:3,key:'truss'},
+  {id:9,name:'아치형',cat:3,key:'arch'},{id:10,name:'V형 브라켓형',cat:3,key:'vbracket'},{id:11,name:'행거빔형',cat:3,key:'hanger'},
+  {id:12,name:'케이블 네트형',cat:3,key:'cable'},{id:13,name:'유리 핀형',cat:3,key:'finglass'},{id:14,name:'루버 일체형',cat:3,key:'louver'},
+  {id:15,name:'프레임리스 유리형',cat:3,key:'frameless'}
+];
+var ZONES={
+  c1:{note:'서울 일반지역: 기본풍속 26 m/s, 노출B, 적설 0.5 kN/m²',wl:0.80,sl:0.50,ll:0.50},
+  c2:{note:'한강변: 기본풍속 28 m/s, 노출C, 적설 0.5 kN/m²',wl:1.00,sl:0.50,ll:0.50},
+  c3:{note:'산지 근접: 기본풍속 27 m/s, 지형효과, 적설 0.60 kN/m²',wl:0.90,sl:0.60,ll:0.50},
+  c4:{note:'CBD 고층: 기본풍속 26 m/s, 풍압계수 상향, 활하중 0.60 kN/m²',wl:0.95,sl:0.50,ll:0.60},
+  custom:{note:'직접 입력 모드',wl:null,sl:null,ll:null}
+};
+
+/* ── 유틸 ── */
+function $(id){return document.getElementById(id);}
+function gv(id){return parseFloat($(id).value)||0;}
+function gs(id){return $(id).value;}
+function show(id){$(id).classList.remove('hidden');}
+function hide(id){$(id).classList.add('hidden');}
+
+/* ── SVG ── */
+function makeSVG(key){
+  var o='<svg viewBox="0 0 60 44" xmlns="http://www.w3.org/2000/svg">',c='</svg>';
+  var pl='<rect x="4" y="28" width="52" height="5" fill="#c0dd97" stroke="#3b6d11" stroke-width="1.2" rx="1"/>';
+  var wl='<rect x="0" y="4" width="6" height="36" fill="#888" rx="1"/>';
+  var m={
+    wire:pl+'<line x1="10" y1="28" x2="4" y2="8" stroke="#3b6d11" stroke-width="1.2"/><line x1="50" y1="28" x2="56" y2="8" stroke="#3b6d11" stroke-width="1.2"/><circle cx="4" cy="8" r="2" fill="#3b6d11"/><circle cx="56" cy="8" r="2" fill="#3b6d11"/>',
+    frame:pl+wl+'<line x1="6" y1="10" x2="20" y2="28" stroke="#3b6d11" stroke-width="1.5"/><line x1="6" y1="10" x2="56" y2="28" stroke="#3b6d11" stroke-width="1.5"/>',
+    topplate:pl+wl+'<rect x="4" y="12" width="52" height="5" fill="#888" rx="1"/><circle cx="20" cy="14" r="2" fill="#fff" stroke="#555" stroke-width="1"/><circle cx="35" cy="14" r="2" fill="#fff" stroke="#555" stroke-width="1"/>',
+    wall:pl+wl,
+    pipe:pl+wl+'<ellipse cx="56" cy="36" rx="4" ry="3" fill="#888"/><rect x="6" y="33" width="50" height="6" fill="#888" rx="2"/>',
+    box:'<rect x="4" y="18" width="52" height="18" fill="#c0dd97" stroke="#3b6d11" stroke-width="1.2" rx="2"/>'+wl,
+    rod:pl+'<line x1="20" y1="28" x2="20" y2="10" stroke="#555" stroke-width="1.5"/><line x1="40" y1="28" x2="40" y2="10" stroke="#555" stroke-width="1.5"/><circle cx="20" cy="9" r="2" fill="#888"/><circle cx="40" cy="9" r="2" fill="#888"/>',
+    truss:pl+'<line x1="6" y1="28" x2="6" y2="16" stroke="#555" stroke-width="1.2"/><line x1="54" y1="28" x2="54" y2="16" stroke="#555" stroke-width="1.2"/><line x1="6" y1="16" x2="54" y2="16" stroke="#555" stroke-width="1.2"/><line x1="6" y1="28" x2="20" y2="16" stroke="#3b6d11"/><line x1="20" y1="16" x2="30" y2="28" stroke="#3b6d11"/><line x1="30" y1="28" x2="40" y2="16" stroke="#3b6d11"/><line x1="40" y1="16" x2="54" y2="28" stroke="#3b6d11"/>',
+    arch:'<path d="M6 36 Q30 10 54 36" fill="none" stroke="#3b6d11" stroke-width="2"/><rect x="4" y="34" width="52" height="4" fill="#c0dd97" stroke="#3b6d11" stroke-width="1" rx="1"/>',
+    vbracket:pl+wl+'<line x1="6" y1="30" x2="30" y2="16" stroke="#555" stroke-width="1.5"/><line x1="6" y1="16" x2="30" y2="16" stroke="#555" stroke-width="1.5"/><line x1="30" y1="16" x2="30" y2="28" stroke="#555" stroke-width="1.5"/>',
+    hanger:pl+'<rect x="2" y="10" width="56" height="5" fill="#888" rx="1"/><line x1="20" y1="15" x2="20" y2="28" stroke="#555" stroke-width="1.5"/><line x1="40" y1="15" x2="40" y2="28" stroke="#555" stroke-width="1.5"/>',
+    cable:pl+'<path d="M10 14 Q20 28 30 18 Q40 8 50 28" fill="none" stroke="#555" stroke-width="1.2"/><circle cx="10" cy="14" r="1.5" fill="#888"/><circle cx="30" cy="18" r="1.5" fill="#888"/><circle cx="50" cy="28" r="1.5" fill="#888"/>',
+    finglass:'<rect x="14" y="8" width="8" height="28" fill="rgba(130,200,255,0.5)" stroke="#185fa5" stroke-width="1"/><rect x="30" y="8" width="8" height="28" fill="rgba(130,200,255,0.5)" stroke="#185fa5" stroke-width="1"/><rect x="46" y="8" width="8" height="28" fill="rgba(130,200,255,0.5)" stroke="#185fa5" stroke-width="1"/>',
+    louver:'<rect x="4" y="8" width="52" height="28" fill="#eee" stroke="#888" rx="1"/><line x1="4" y1="14" x2="56" y2="14" stroke="#888"/><line x1="4" y1="20" x2="56" y2="20" stroke="#888"/><line x1="4" y1="26" x2="56" y2="26" stroke="#888"/><line x1="4" y1="32" x2="56" y2="32" stroke="#888"/>',
+    frameless:'<rect x="6" y="16" width="48" height="18" fill="rgba(130,200,255,0.4)" stroke="#185fa5" stroke-width="1.2" rx="1"/><circle cx="14" cy="16" r="2.5" fill="#185fa5"/><circle cx="46" cy="16" r="2.5" fill="#185fa5"/><circle cx="14" cy="34" r="2.5" fill="#185fa5"/><circle cx="46" cy="34" r="2.5" fill="#185fa5"/>'
+  };
+  return o+(m[key]||pl)+c;
+}
+
+/* ── 빌드 ── */
+function buildMats(){
+  var g=$('matGrid');
+  MATS.forEach(function(m){
+    var b=document.createElement('button');
+    b.className='mat-btn';
+    b.innerHTML='<div class="mn">'+m.name+'</div><div class="ms">'+m.sub+'</div><div class="mw">'+m.wlabel+'</div>';
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.mat-btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel');
+      ST.mat=m.id; ST.matW=m.w; ST.matName=m.name; ST.density=m.density; ST.isGlass=m.isGlass;
+      $('DLshow').value=m.w;
+      if(m.isGlass){show('glassSection');}else{hide('glassSection');}
+    });
+    g.appendChild(b);
+  });
+}
+
+function buildTypes(){
+  [1,2,3].forEach(function(cat){
+    var g=$('tg'+cat);
+    TYPES.filter(function(t){return t.cat===cat;}).forEach(function(t){
+      var b=document.createElement('button');
+      b.className='type-btn'; b.id='tb'+t.id;
+      b.innerHTML='<span class="tn">'+t.id+'</span>'+makeSVG(t.key)+'<span class="tname">'+t.name+'</span>';
+      b.addEventListener('click',function(){
+        document.querySelectorAll('.type-btn').forEach(function(x){x.classList.remove('sel');});
+        b.classList.add('sel');
+        ST.typeId=t.id; ST.typeName=t.name;
+      });
+      g.appendChild(b);
+    });
+  });
+}
+
+/* ── 유리 프레임 토글 ── */
+$('frameOnBtn').addEventListener('click',function(){
+  ST.hasFrame=true;
+  $('frameOnBtn').className='btn bpri'; $('frameOffBtn').className='btn bgray';
+  show('frameSizeDiv');
+});
+$('frameOffBtn').addEventListener('click',function(){
+  ST.hasFrame=false;
+  $('frameOffBtn').className='btn bpri'; $('frameOnBtn').className='btn bgray';
+  hide('frameSizeDiv');
+});
+
+/* ── 지지 부재 필드 ── */
+function updateSuppFields(){
+  var tp=gs('suppType'), n=parseInt($('nSup').value)||2, h='';
+  if(tp==='wire'){
+    h+='<div class="igrp"><label>와이어 직경 (mm)</label><input type="number" id="sp1" value="12" min="6" max="50"></div>';
+    h+='<div class="igrp"><label>수량 확인</label><input type="number" id="sp2" value="'+n+'" readonly style="background:#f0f0ee;color:#888"></div>';
+    h+='<div class="igrp"><label>규격</label><select id="sp3"><option value="7x7">7x7</option><option value="7x19" selected>7x19</option></select></div>';
+  } else if(tp==='rod'){
+    h+='<div class="igrp"><label>봉 직경 (mm)</label><input type="number" id="sp1" value="20" min="10" max="80"></div>';
+    h+='<div class="igrp"><label>수량</label><input type="number" id="sp2" value="'+n+'" readonly style="background:#f0f0ee;color:#888"></div>';
+    h+='<div class="igrp"><label>재질</label><select id="sp3"><option value="ss275">SS275</option><option value="sts304" selected>STS 304</option></select></div>';
+  } else if(tp==='tube'){
+    h+='<div class="igrp"><label>폭 A (mm)</label><input type="number" id="sp1" value="80" min="20" max="300"></div>';
+    h+='<div class="igrp"><label>높이 B (mm)</label><input type="number" id="sp2" value="80" min="20" max="300"></div>';
+    h+='<div class="igrp"><label>두께 t (mm)</label><input type="number" id="sp3" value="5" min="2" max="20"></div>';
+  } else if(tp==='fplate'){
+    h+='<div class="igrp"><label>판 폭 b (mm)</label><input type="number" id="sp1" value="120" min="30" max="500"></div>';
+    h+='<div class="igrp"><label>판 두께 t (mm)</label><input type="number" id="sp2" value="10" min="3" max="40"></div>';
+    h+='<div class="igrp"><label>수량</label><input type="number" id="sp3" value="'+n+'" readonly style="background:#f0f0ee;color:#888"></div>';
+  } else {
+    h+='<div class="igrp"><label>H형강 높이 H (mm)</label><input type="number" id="sp1" value="150" min="50" max="500"></div>';
+    h+='<div class="igrp"><label>플랜지 폭 B (mm)</label><input type="number" id="sp2" value="100" min="50" max="300"></div>';
+    h+='<div class="igrp"><label>수량</label><input type="number" id="sp3" value="'+n+'" readonly style="background:#f0f0ee;color:#888"></div>';
+  }
+  $('suppFields').innerHTML=h;
+}
+
+/* ── 앵커 최소 기준 안내 ── */
+function updateAnchorNote(){
+  var d=gv('anchorDia');
+  $('anchorMinNote').textContent='M'+d+' 기준 권장 — 앵커 간격: '+(d*5).toFixed(0)+'mm 이상 / 단부거리: '+(d*5).toFixed(0)+'mm 이상 / 정착깊이: '+(d*10).toFixed(0)+'mm 이상';
+}
+
+/* ── 주부재 필드 ── */
+function updateBeamFields(){
+  var bt=gs('beamType'), h='';
+  if(bt==='auto'){
+    h='<div class="igrp" style="grid-column:span 3"><div style="font-size:11px;color:#639922;padding:6px 0">돌출 길이 D 기준으로 H형강 단면을 자동 산정합니다 (높이 D/12 이상).</div></div>';
+  } else if(bt==='hbeam'){
+    h+='<div class="igrp"><label>높이 H (mm)</label><input type="number" id="bH" value="150" min="50" max="600"></div>';
+    h+='<div class="igrp"><label>플랜지 폭 B (mm)</label><input type="number" id="bB" value="100" min="50" max="300"></div>';
+    h+='<div class="igrp"><label>웨브 두께 tw (mm)</label><input type="number" id="btw" value="7" min="3" max="20"></div>';
+    h+='<div class="igrp"><label>플랜지 두께 tf (mm)</label><input type="number" id="btf" value="10" min="4" max="30"></div>';
+  } else if(bt==='channel'){
+    h+='<div class="igrp"><label>높이 H (mm)</label><input type="number" id="bH" value="150" min="50" max="400"></div>';
+    h+='<div class="igrp"><label>플랜지 폭 B (mm)</label><input type="number" id="bB" value="65" min="30" max="200"></div>';
+    h+='<div class="igrp"><label>두께 t (mm)</label><input type="number" id="btw" value="8" min="3" max="20"></div>';
+  } else if(bt==='tube_rect'){
+    h+='<div class="igrp"><label>폭 A (mm)</label><input type="number" id="bH" value="100" min="20" max="400"></div>';
+    h+='<div class="igrp"><label>높이 B (mm)</label><input type="number" id="bB" value="100" min="20" max="400"></div>';
+    h+='<div class="igrp"><label>두께 t (mm)</label><input type="number" id="btw" value="6" min="2" max="25"></div>';
+  } else if(bt==='tube_circ'){
+    h+='<div class="igrp"><label>외경 D (mm)</label><input type="number" id="bH" value="114" min="20" max="600"></div>';
+    h+='<div class="igrp"><label>두께 t (mm)</label><input type="number" id="bB" value="6" min="2" max="25"></div>';
+  } else if(bt==='angle'){
+    h+='<div class="igrp"><label>장변 a (mm)</label><input type="number" id="bH" value="100" min="30" max="300"></div>';
+    h+='<div class="igrp"><label>단변 b (mm)</label><input type="number" id="bB" value="75" min="30" max="200"></div>';
+    h+='<div class="igrp"><label>두께 t (mm)</label><input type="number" id="btw" value="8" min="3" max="20"></div>';
+  } else if(bt==='flatbar'){
+    h+='<div class="igrp"><label>폭 b (mm)</label><input type="number" id="bH" value="150" min="20" max="500"></div>';
+    h+='<div class="igrp"><label>두께 t (mm)</label><input type="number" id="bB" value="16" min="4" max="50"></div>';
+  }
+  $('beamFields').innerHTML=h;
+}
+
+/* ── 경로 토글 ── */
+function updatePathUI(){
+  var a=$('pathA').checked, b=$('pathB').checked;
+  if(a){show('secPathA'); $('lblA').classList.add('on-a');}else{hide('secPathA'); $('lblA').classList.remove('on-a');}
+  if(b){show('secPathB'); $('lblB').classList.add('on-b');}else{hide('secPathB'); $('lblB').classList.remove('on-b');}
+}
+
+/* ── 존 적용 ── */
+function applyZone(){
+  var z=gs('seoulZone'), d=ZONES[z];
+  $('zoneNote').textContent=d.note;
+  var ro=z!=='custom';
+  if(ro){$('WL').value=d.wl; $('SL').value=d.sl; $('LL').value=d.ll;}
+  ['WL','SL','LL'].forEach(function(id){
+    var e=$(id); e.readOnly=ro;
+    e.style.background=ro?'#f0f0ee':'#fafaf8'; e.style.color=ro?'#888':'#222';
+  });
+}
+
+/* ── 플레이트 정보 ── */
+function updatePlateInfo(){
+  if(!ST.mat) return;
+  var W=gv('W')/1000, D=gv('D')/1000, TH=gv('TH')/1000;
+  var wt=W*D*TH*ST.density;
+  var e=$('plateInfo');
+  e.textContent='면적 '+(W*D).toFixed(2)+' m² · 두께 '+(TH*1000).toFixed(0)+'mm · 자중 추정 '+wt.toFixed(1)+' kg';
+  e.classList.remove('hidden');
+}
+
+/* ── 스텝 이동 ── */
+function goStep(n){
+  [1,2,3,4].forEach(function(i){
+    $(('step'+i)).classList.toggle('hidden', i!==n);
+    var sc=$('sc'+i), sl=$('sl'+i);
+    if(i<n){sc.className='sc done'; sl.className='sl';}
+    else if(i===n){sc.className='sc active'; sl.className='sl active';}
+    else{sc.className='sc'; sl.className='sl';}
+    if(i<4){var ln=$('ln'+i); if(ln) ln.className='sline'+(i<n?' done':'');}
+  });
+}
+
+/* ── 계산 함수들 ── */
+function calcBeam(M_kNm, D_m, Fy_MPa){
+  var bt=gs('beamType');
+  var H,B,tw,tf,Ix,Sx;
+  if(bt==='auto'||bt==='hbeam'){
+    if(bt==='auto'){
+      H=Math.max(100,Math.round(D_m*1000/12));
+      tw=Math.max(6,Math.round(H/20)); B=Math.max(80,Math.round(H*0.6)); tf=Math.max(8,Math.round(tw*1.5));
+    } else {
+      H=gv('bH')||150; B=gv('bB')||100; tw=gv('btw')||7; tf=gv('btf')||10;
+    }
+    Ix=(B/1000*Math.pow(H/1000,3)/12)-((B/1000-tw/1000)*Math.pow(H/1000-2*tf/1000,3)/12);
+    Sx=Ix/(H/2000);
+    var label=(bt==='auto'?'자동 H형강':'H형강')+' H'+H+'×'+B+'×'+tw+'×'+tf;
+    return{Ix:Ix,Sx:Sx,label:label,H:H,tw:tw};
+  } else if(bt==='channel'){
+    H=gv('bH')||150; B=gv('bB')||65; tw=gv('btw')||8;
+    Ix=(B/1000*Math.pow(H/1000,3)/12)-((B/1000-tw/1000)*Math.pow(H/1000-tw/1000,3)/12);
+    Sx=Ix/(H/2000);
+    return{Ix:Ix,Sx:Sx,label:'C형강 '+H+'×'+B+'×'+tw,H:H,tw:tw};
+  } else if(bt==='tube_rect'){
+    var A=gv('bH')||100; B=gv('bB')||100; tw=gv('btw')||6;
+    Ix=(B/1000*Math.pow(A/1000,3)/12)-((B/1000-2*tw/1000)*Math.pow(A/1000-2*tw/1000,3)/12);
+    Sx=Ix/(A/2000);
+    return{Ix:Ix,Sx:Sx,label:'RHS '+A+'×'+B+'×'+tw,H:A,tw:tw};
+  } else if(bt==='tube_circ'){
+    var Do=gv('bH')||114; tw=gv('bB')||6; var Di=Do-2*tw;
+    Ix=Math.PI*(Math.pow(Do/1000,4)-Math.pow(Di/1000,4))/64;
+    Sx=Ix/(Do/2000);
+    return{Ix:Ix,Sx:Sx,label:'CHS '+Do+'×'+tw,H:Do,tw:tw};
+  } else if(bt==='angle'){
+    var a=gv('bH')||100; B=gv('bB')||75; tw=gv('btw')||8;
+    Ix=(B/1000*Math.pow(a/1000,3)/12)-((B/1000-tw/1000)*Math.pow(a/1000-tw/1000,3)/12);
+    Sx=Ix/(a/2000);
+    return{Ix:Ix,Sx:Sx,label:'앵글 L'+a+'×'+B+'×'+tw,H:a,tw:tw};
+  } else {
+    var bw=gv('bH')||150; tw=gv('bB')||16;
+    Ix=(bw/1000*Math.pow(tw/1000,3)/12);
+    Sx=Ix/(tw/2000);
+    return{Ix:Ix,Sx:Sx,label:'플랫바 '+bw+'×'+tw,H:tw,tw:tw};
+  }
+}
+
+function calcSupp(Fs,theta){
+  var tp=gs('suppType');
+  var deg=theta*Math.PI/180, T=Fs/Math.sin(deg), Fy=275;
+  var r={T:T,label:'',area:0,allow:0,judge:false,hint:''};
+  if(tp==='wire'){
+    var d=gv('sp1')||12, A=Math.PI*d*d/4, Ta=0.45*1570*A/1000;
+    r.label='와이어 직경 '+d+'mm'; r.area=A.toFixed(0); r.allow=Ta.toFixed(1); r.judge=T<=Ta;
+    if(!r.judge) r.hint='권장 최소 직경: '+Math.ceil(Math.sqrt(T*1000/(0.45*1570*Math.PI/4))*2)+'mm 이상';
+  } else if(tp==='rod'){
+    var d=gv('sp1')||20, A=Math.PI*d*d/4, Ta=0.9*Fy*A/1000;
+    r.label='경사봉 직경 '+d+'mm'; r.area=A.toFixed(0); r.allow=Ta.toFixed(1); r.judge=T<=Ta;
+    if(!r.judge) r.hint='권장 최소 직경: '+Math.ceil(Math.sqrt(T*1000/(0.9*Fy*Math.PI/4))*2)+'mm 이상';
+  } else if(tp==='tube'){
+    var a=gv('sp1')||80, b=gv('sp2')||80, t=gv('sp3')||5, A=a*b-(a-2*t)*(b-2*t), Ta=0.9*Fy*A/1000;
+    r.label='각형강관 '+a+'×'+b+'×'+t; r.area=A.toFixed(0); r.allow=Ta.toFixed(1); r.judge=T<=Ta;
+    if(!r.judge) r.hint='두께를 '+Math.ceil(t*1.3)+'mm 이상으로 증대';
+  } else if(tp==='fplate'){
+    var b=gv('sp1')||120, t=gv('sp2')||10, A=b*t, Ta=0.9*Fy*A/1000;
+    r.label='경사판 '+b+'×'+t; r.area=A.toFixed(0); r.allow=Ta.toFixed(1); r.judge=T<=Ta;
+    if(!r.judge) r.hint='두께를 '+Math.ceil(T*1000/(0.9*Fy*b)+1)+'mm 이상으로 증대';
+  } else {
+    var hh=gv('sp1')||150, bb=gv('sp2')||100, A=hh*bb*0.12, Ta=0.9*Fy*A/1000;
+    r.label='H형강 H'+hh+'×B'+bb; r.area=A.toFixed(0); r.allow=Ta.toFixed(1); r.judge=T<=Ta;
+    if(!r.judge) r.hint='단면 높이를 '+Math.ceil(hh*1.2)+'mm 이상으로 증대';
+  }
+  return r;
+}
+
+function calcAnchor(R,M,bpN){
+  var d=gv('anchorDia'), fu=gv('anchorGrade'), nPer=parseInt(gs('anchorPerBP'))||4;
+  var depth=gv('anchorDepth'), spacing=gv('anchorSpacing'), edge=gv('anchorEdge'), fck=gv('fck');
+  var nTotal=nPer*bpN;
+  var As=Math.PI*Math.pow(d-0.9382*1.5,2)/4;
+  var NRk_s=0.9*fu*As/1000;
+  var NRk_c=11*Math.sqrt(fck)*Math.pow(depth,1.5)/1000;
+  var NRd=Math.min(NRk_s,NRk_c)/1.5;
+  var VRd=0.6*fu*As/1000/1.25;
+  var Nt=R/nTotal;
+  var arm=(gv('bpH')/2)/1000;
+  var Vt=(arm>0)?M/(arm*nTotal):0;
+  var ratio=(NRd>0&&VRd>0)?(Nt/NRd+Vt/VRd):999;
+  return{
+    d:d,nTotal:nTotal,nPer:nPer,depth:depth,As:As.toFixed(0),
+    NRd:NRd.toFixed(2),VRd:VRd.toFixed(2),Nt:Nt.toFixed(2),Vt:Vt.toFixed(2),
+    ratio:ratio.toFixed(2),judge:ratio<=1.0,
+    depthOK:depth>=d*10,spacingOK:spacing>=d*5,edgeOK:edge>=d*5,
+    minDepth:(d*10).toFixed(0),minSpacing:(d*5).toFixed(0),minEdge:(d*5).toFixed(0),
+    spacing:spacing,edge:edge
+  };
+}
+
+function calcWeld(V,M){
+  var tp=gs('weldType'), a=gv('weldA'), L=gv('weldL'), fu=gv('weldFu'), n=parseInt($('weldN').value)||2;
+  var Aw=a*L*n;
+  var tau=V*1000/Aw;
+  var Zw=a*L*L*n/6;
+  var fb=(Zw>0)?M*1e6/Zw:0;
+  var fcomb=Math.sqrt(fb*fb+tau*tau);
+  var allow=0.9*fu/Math.sqrt(3);
+  return{
+    tp:tp,a:a,L:L,n:n,Aw:Aw.toFixed(0),
+    tau:tau.toFixed(1),fb:fb.toFixed(1),fcomb:fcomb.toFixed(1),
+    allow:allow.toFixed(1),judge:fcomb<=allow,
+    reqA:Math.ceil(fcomb*Aw/(allow*L*n)+1)
+  };
+}
+
+function getAttach(R,M){
+  var wt=gs('wallType'),av=gs('anchorAvail'),env=gs('projEnv');
+  var method='',recs=[];
+  if(av==='no'||wt==='steel'){
+    method='용접 접합 (Welding)';
+    recs.push('철골 구조 또는 앵커 불가: 용접 접합 권장. 옥외 시 방청 처리 필수.');
+  } else if(wt==='rc'&&av==='yes'){
+    method='케미컬 앵커 (Epoxy)';
+    recs.push('RC 콘크리트: 에폭시 케미컬 앵커. 정착깊이 10d 이상.');
+    recs.push('R='+R.toFixed(2)+' kN 기준 아래 앵커 검토 참조.');
+    if(env==='outdoor') recs.push('옥외: STS 316 또는 HDG 앵커 사용 권장.');
+  } else if(wt==='rcThin'){
+    method='관통 볼트 또는 소구경 케미컬 앵커';
+    recs.push('얇은 RC 벽: 관통 볼트 또는 M12 소구경 앵커 사용. 구조 전문가 검토 필수.');
+  } else if(wt==='brick'){
+    method='코어드릴 후 케미컬 앵커 + 분산 플레이트';
+    recs.push('조적 벽: 코어드릴 후 케미컬 앵커 + BP 보강 필요.');
+  } else if(wt==='alc'){
+    method='전용 ALC 앵커 + 광폭 BP';
+    recs.push('ALC 패널: 전용 ALC 앵커 + 광폭 BP 분산 필수. R='+R.toFixed(2)+' kN — ALC 허용강도 확인 필요.');
+  }
+  if(M>5) recs.push('모멘트 M='+M.toFixed(2)+' kN·m — BP 및 앵커 배치 구조검토사 확인 권장.');
+  return{method:method,recs:recs};
+}
+
+/* ── 메인 계산 ── */
+function calculate(){
+  if(!ST.mat){alert('STEP 1: 재료를 선택해주세요.');return;}
+  if(!ST.typeId){alert('STEP 2: 캐노피 형태를 선택해주세요.');return;}
+  var useA=$('pathA').checked, useB=$('pathB').checked;
+  if(!useA&&!useB){alert('하중 전달 방식을 하나 이상 선택해주세요.');return;}
+
+  var W=gv('W')/1000, D=gv('D')/1000;
+  var nS=parseInt($('nSup').value)||2, theta=gv('theta');
+  var DL=ST.matW, LL=gv('LL'), WL=gv('WL'), SL=gv('SL');
+  var Fy=gv('Fy'), E=gv('E'), limN=gv('deflLim');
+  var bpN=parseInt($('bpN').value)||2;
+
+  var wu=(1.2*DL+1.6*(LL+SL)+WL)*W;
+  var ws=(DL+LL+SL)*W;
+  var M=wu*D*D/2, V=wu*D, R=wu*D;
+  var Fs=R/nS;
+
+  var suppR=calcSupp(Fs,theta);
+
+  var bpH=gv('bpH')/1000, bpW=gv('bpW')/1000, bpT=gv('bpT');
+  var bpArea=bpH*bpW*bpN;
+  var bpPress=(bpArea>0)?R/bpArea:0;
+  var wallAllow={rc:10000,rcThin:8000,brick:1500,steel:999999,alc:600};
+  var wt=gs('wallType');
+  var bpAllow=wallAllow[wt]||5000;
+  var bpJudge=bpPress<=bpAllow;
+  var sigma_n=(bpArea>0)?R*1000/(bpArea*1e6):0; // N/mm²
+  var cantL=gv('bpW')/2; // mm
+  var bpTreq=(sigma_n>0&&Fy>0)?1.5*Math.sqrt(3*sigma_n/Fy)*cantL:0;
+  var bpTjudge=bpT>=bpTreq;
+
+  var ancR=calcAnchor(R,M,bpN);
+  var attach=getAttach(R,M);
+
+  var now=new Date();
+  var ds=now.getFullYear()+'.'+(now.getMonth()+1).toString().padStart(2,'0')+'.'+now.getDate().toString().padStart(2,'0');
+
+  var h='<div style="font-size:11px;color:#888;margin-bottom:14px">검토일: '+ds+' | 재료: '+ST.matName+' | 형태: '+ST.typeName+' | '+$('seoulZone').options[$('seoulZone').selectedIndex].text+'</div>';
+
+  // 유리 프레임
+  if(ST.isGlass){
+    h+='<div class="rsec"><h3>유리 프레임 설정</h3><div class="fbox">';
+    if(ST.hasFrame){
+      var fmn={'al6063':'알루미늄 6063-T5','al6061':'알루미늄 6061-T6','sts304':'STS 304','ss275':'SS275'};
+      h+=fmn[gs('frameMat')]+' B'+gv('frB')+'×H'+gv('frH')+'×t'+gv('frT')+'mm | 간격 '+gv('frSpacing')+'mm | 방향: '+({'perp':'돌출방향','para':'폭방향','both':'격자형'}[gs('frDir')])+' | 에지 '+gv('frEdge')+'mm';
+    } else { h+='프레임리스 (Point Fixing) — 유리 핀/클램프 방식'; }
+    h+='</div></div>';
+  }
+
+  h+='<div class="rbox">';
+
+  // 하중
+  h+='<div class="rsec"><h3>하중 분배 (W='+(W*1000).toFixed(0)+'mm)</h3><div class="rgrid">';
+  h+='<div class="ritem"><div class="rl">설계하중 wu</div><div class="rv">'+wu.toFixed(2)+'<span class="ru">kN/m</span></div><div class="rsub">1.2DL+1.6(LL+SL)+WL</div></div>';
+  h+='<div class="ritem"><div class="rl">사용하중 ws</div><div class="rv">'+ws.toFixed(2)+'<span class="ru">kN/m</span></div></div>';
+  h+='<div class="ritem"><div class="rl">DL/LL/WL/SL</div><div class="rv" style="font-size:12px">'+DL+'/'+LL+'/'+WL+'/'+SL+'<span class="ru">kN/m²</span></div></div>';
+  h+='</div></div>';
+
+  // 반력
+  h+='<div class="rsec"><h3>반력 (고정단 캔틸레버)</h3><div class="rgrid">';
+  h+='<div class="ritem"><div class="rl">고정단 모멘트 M</div><div class="rv">'+M.toFixed(2)+'<span class="ru">kN·m</span></div><div class="rsub">wu×L²/2</div></div>';
+  h+='<div class="ritem"><div class="rl">수직반력 R</div><div class="rv">'+R.toFixed(2)+'<span class="ru">kN</span></div></div>';
+  h+='<div class="ritem"><div class="rl">부재 1개 분담 Fs</div><div class="rv">'+Fs.toFixed(2)+'<span class="ru">kN</span></div><div class="rsub">R/'+nS+'개</div></div>';
+  h+='<div class="ritem"><div class="rl">전단력 V</div><div class="rv">'+V.toFixed(2)+'<span class="ru">kN</span></div></div>';
+  h+='</div></div>';
+
+  // 지지 부재
+  h+='<div class="rsec"><h3>지지 부재 — '+suppR.label+' ('+nS+'개, θ='+theta+'°)</h3>';
+  h+='<div class="fbox">T=Fs/sin('+theta+'°)='+suppR.T.toFixed(2)+' kN | A='+suppR.area+' mm² | T_allow='+suppR.allow+' kN → '+(suppR.judge?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG ✗</span>')+'</div>';
+  if(!suppR.judge&&suppR.hint) h+='<div class="warn">⚠ '+suppR.hint+'</div>';
+  h+='</div>';
+
+  // 경로 A
+  if(useA){
+    var br=calcBeam(M,D,Fy);
+    var Fb=0.9*Fy;
+    var fb=(br.Sx>0)?(M*1e6)/(br.Sx*1e9)*1e6:999;
+    var delta=ws*Math.pow(D,4)/(8*E*1e6*br.Ix);
+    var dAllow=D/limN;
+    var Aw=(br.H/1000)*(br.tw/1000);
+    var tau=(Aw>0)?V*1e3/(Aw*1e6):0;
+    var Fv=0.6*Fy;
+    h+='<div class="rsec"><h3>경로 A — 주부재 단면 : '+br.label+'mm</h3>';
+    h+='<div class="fbox">Ix='+(br.Ix*1e8).toFixed(2)+' cm⁴ | Sx='+(br.Sx*1e6).toFixed(2)+' cm³<br>fb='+fb.toFixed(1)+' MPa | Fb='+Fb+' MPa → '+(fb<=Fb?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG ✗ 단면 증대</span>')+'</div>';
+    if(fb>Fb) h+='<div class="warn">⚠ 필요 Sx='+(M*1e6/Fb/1e3).toFixed(1)+' cm³ 이상</div>';
+    h+='</div>';
+    h+='<div class="rsec"><h3>경로 A — 처짐 (L/'+limN+')</h3><div class="rgrid">';
+    h+='<div class="ritem"><div class="rl">실제 처짐 δ</div><div class="rv">'+(delta*1000).toFixed(1)+'<span class="ru">mm</span></div></div>';
+    h+='<div class="ritem"><div class="rl">허용 L/'+limN+'</div><div class="rv">'+(dAllow*1000).toFixed(1)+'<span class="ru">mm</span></div></div>';
+    h+='</div><div class="fbox">판정: '+(delta<=dAllow?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG ✗</span>')+' δ='+(delta*1000).toFixed(1)+'mm / 허용 '+(dAllow*1000).toFixed(1)+'mm</div>';
+    if(delta>dAllow) h+='<div class="warn">⚠ 처짐 초과 — 단면 증대 또는 중간 지지 추가.</div>';
+    h+='</div>';
+    h+='<div class="rsec"><h3>경로 A — 전단</h3><div class="fbox">τ='+tau.toFixed(1)+' MPa | Fv='+Fv+' MPa → '+(tau<=Fv?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG ✗</span>')+'</div></div>';
+  }
+
+  // 경로 B
+  if(useB){
+    var wr=calcWeld(V,M);
+    h+='<div class="rsec"><h3>경로 B — BP 용접부 ('+(wr.tp==='fillet'?'필릿':'맞대기')+' a='+wr.a+'mm × lw='+wr.L+'mm × '+wr.n+'줄)</h3>';
+    h+='<div class="rgrid">';
+    h+='<div class="ritem"><div class="rl">유효 용접면적 Aw</div><div class="rv">'+wr.Aw+'<span class="ru">mm²</span></div></div>';
+    h+='<div class="ritem"><div class="rl">전단응력 τ</div><div class="rv">'+wr.tau+'<span class="ru">MPa</span></div></div>';
+    h+='<div class="ritem"><div class="rl">휨응력 fb</div><div class="rv">'+wr.fb+'<span class="ru">MPa</span></div></div>';
+    h+='<div class="ritem"><div class="rl">합성응력 √(fb²+τ²)</div><div class="rv">'+wr.fcomb+'<span class="ru">MPa</span></div><div class="rsub">허용 '+wr.allow+' MPa</div></div>';
+    h+='</div><div class="fbox">판정: '+(wr.judge?'<span class="judge ok">OK ✓ 안전</span>':'<span class="judge ng">NG ✗ 목두께/길이 증대 필요</span>')+'</div>';
+    if(!wr.judge) h+='<div class="warn">⚠ 목두께를 '+wr.reqA+'mm 이상으로 증대하거나 용접 길이를 늘리세요.</div>';
+    h+='</div>';
+  }
+
+  // BP
+  h+='<div class="rsec"><h3>벽면 BP 검토 — '+gv('bpH')+'×'+gv('bpW')+'×'+bpT+'mm × '+bpN+'개</h3><div class="rgrid">';
+  h+='<div class="ritem"><div class="rl">총 접촉 면적</div><div class="rv">'+(bpArea*1e6).toFixed(0)+'<span class="ru">mm²</span></div></div>';
+  h+='<div class="ritem"><div class="rl">실제 면압</div><div class="rv">'+(bpPress/1000).toFixed(3)+'<span class="ru">N/mm²</span></div></div>';
+  h+='<div class="ritem"><div class="rl">허용 압축강도</div><div class="rv">'+(bpAllow/1000).toFixed(1)+'<span class="ru">N/mm²</span></div></div>';
+  h+='<div class="ritem"><div class="rl">면압 판정</div><div class="rv">'+(bpJudge?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG ✗</span>')+'</div></div>';
+  h+='</div><div class="fbox">필요 BP두께 T_req='+bpTreq.toFixed(1)+' mm | 입력 T='+bpT+'mm → '+(bpTjudge?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG ✗ '+Math.ceil(bpTreq)+'mm 이상 필요</span>')+'</div>';
+  if(!bpJudge) h+='<div class="warn">⚠ 면압 초과 — BP 면적 확대 또는 수량 증가.</div>';
+  h+='</div>';
+
+  // 앵커
+  h+='<div class="rsec"><h3>케미컬 앵커 — M'+ancR.d+' × 총 '+ancR.nTotal+'개 (BP당 '+ancR.nPer+'개)</h3><div class="rgrid">';
+  h+='<div class="ritem"><div class="rl">앵커 설계인장강도 NRd</div><div class="rv">'+ancR.NRd+'<span class="ru">kN/개</span></div></div>';
+  h+='<div class="ritem"><div class="rl">앵커 1개 인장력 Nt</div><div class="rv">'+ancR.Nt+'<span class="ru">kN</span></div></div>';
+  h+='<div class="ritem"><div class="rl">앵커 1개 전단력 Vt</div><div class="rv">'+ancR.Vt+'<span class="ru">kN</span></div></div>';
+  h+='<div class="ritem"><div class="rl">인장+전단 상관비</div><div class="rv">'+ancR.ratio+'</div><div class="rsub">≤ 1.0 OK</div></div>';
+  h+='</div><div class="fbox">';
+  h+='정착깊이 '+ancR.depth+'mm '+(ancR.depthOK?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG — 최소 '+ancR.minDepth+'mm</span>')+' | ';
+  h+='간격 '+ancR.spacing+'mm '+(ancR.spacingOK?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG — 최소 '+ancR.minSpacing+'mm</span>')+' | ';
+  h+='단부거리 '+ancR.edge+'mm '+(ancR.edgeOK?'<span class="judge ok">OK ✓</span>':'<span class="judge ng">NG — 최소 '+ancR.minEdge+'mm</span>')+'<br>';
+  h+='종합: '+(ancR.judge&&ancR.depthOK&&ancR.spacingOK&&ancR.edgeOK?'<span class="judge ok">OK ✓ 안전</span>':'<span class="judge ng">NG ✗ 앵커 규격 또는 수량 검토 필요</span>');
+  h+='</div>';
+  if(!ancR.judge) h+='<div class="warn">⚠ 상관비 '+ancR.ratio+' > 1.0 — M'+ancR.d+' → M'+(ancR.d+4)+' 상향 또는 수량 증가 검토.</div>';
+  h+='</div>';
+
+  h+='</div>';
+  h+='<div class="recbox"><h3>부착 방식 추천 — '+attach.method+'</h3>';
+  attach.recs.forEach(function(r){h+='<div class="recrow">· '+r+'</div>';});
+  h+='</div>';
+
+  // 결과 하단 면책 고지 (결과 내부)
+  h+='<div style="margin-top:16px;padding:12px 14px;background:#fff8f0;border:1px solid #f0c070;border-radius:8px;font-size:11px;color:#7a4f00;line-height:1.8">';
+  h+='<b>⚠ 주의사항 및 면책 고지</b><br>';
+  h+='· 본 결과는 <b>1차 참고용</b>이며 실제 시공을 위해서는 <b>반드시 구조기술사의 검토 및 날인</b>이 필요합니다.<br>';
+  h+='· <b>풍하중 및 적설하중</b>은 서울 지역 KBC 기준값을 적용하였으나, 실제 현장의 지형·노출·건물 형태에 따라 <b>사용자가 별도로 가중치를 산정</b>하여야 합니다.<br>';
+  h+='· 제작: <b>더모이건축사사무소 (THEMOIARC Architects) · by SY H</b><br>';
+  h+='· 본 프로그램 제작자 및 더모이건축사사무소는 본 계산 결과로 인한 어떠한 법적 책임도 지지 않습니다.';
+  h+='</div>';
+
+  $('resultContent').innerHTML=h;
+  goStep(4);
+}
+
+/* ── 이벤트 바인딩 ── */
+$('btn1next').addEventListener('click',function(){
+  if(!ST.mat){alert('재료를 선택해주세요.');return;}
+  goStep(2);
+});
+$('btn2prev').addEventListener('click',function(){goStep(1);});
+$('btn2next').addEventListener('click',function(){
+  if(!ST.typeId){alert('캐노피 형태를 선택해주세요.');return;}
+  updatePlateInfo(); goStep(3);
+});
+$('btn3prev').addEventListener('click',function(){goStep(2);});
+$('btn3calc').addEventListener('click',calculate);
+$('btn4prev').addEventListener('click',function(){goStep(3);});
+$('btnPrint').addEventListener('click',function(){
+  // 인쇄 전 step4만 보이게
+  [1,2,3].forEach(function(i){ var s=$('step'+i); if(s) s.classList.add('no-print'); });
+  window.print();
+});
+$('btnDownload').addEventListener('click',function(){
+  var now=new Date();
+  var ds=now.getFullYear()+''+String(now.getMonth()+1).padStart(2,'0')+''+String(now.getDate()).padStart(2,'0');
+  var content='<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>캐노피 계산 결과 '+ds+'</title>'
+    +'<style>body{font-family:Malgun Gothic,sans-serif;font-size:13px;color:#222;max-width:900px;margin:0 auto;padding:20px}'
+    +'.rbox{background:#f4fbec;border:1px solid #c0dd97;border-radius:8px;padding:16px;margin:12px 0}'
+    +'.rsec{margin-bottom:14px}.rsec h3{font-size:12px;color:#3b6d11;font-weight:600;border-bottom:1px solid #c0dd97;padding-bottom:3px;margin-bottom:8px}'
+    +'.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}'
+    +'.ritem{background:#fff;border-radius:6px;padding:8px 10px;border:0.5px solid #c0dd97}'
+    +'.rl{font-size:10px;color:#639922;font-weight:500;margin-bottom:2px}.rv{font-size:15px;font-weight:600}.rsub{font-size:10px;color:#888}'
+    +'.fbox{background:#fff;border:0.5px solid #ddd;border-radius:6px;padding:8px 10px;font-size:11px;line-height:1.9;font-family:monospace}'
+    +'.ok{background:#eaf3de;color:#3b6d11;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600}'
+    +'.ng{background:#fcebeb;color:#a32d2d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600}'
+    +'.warn{font-size:11px;color:#ba7517;background:#faeeda;border-radius:6px;padding:6px 10px;margin-top:6px}'
+    +'.recbox{background:#e6f1fb;border:1px solid #85b7eb;border-radius:8px;padding:14px;margin:12px 0}'
+    +'.recbox h3{font-size:12px;font-weight:600;color:#185fa5;margin-bottom:8px}'
+    +'.brand{font-size:11px;color:#3b6d11;font-weight:600;margin-bottom:4px}'
+    +'.disclaimer{font-size:11px;color:#7a4f00;background:#fff8f0;border:1px solid #f0c070;border-radius:6px;padding:10px;margin:12px 0;line-height:1.8}'
+    +'</style></head><body>'
+    +'<div class="brand">더모이건축사사무소 (THEMOIARC Architects) · by SY H · 캐노피 부재 계산기</div>'
+    +'<div class="disclaimer">⚠ 본 결과는 참고용이며 실제 시공 전 구조기술사의 검토가 반드시 필요합니다.<br>'
+    +'풍하중·적설하중은 현장 조건에 따라 별도 가중치를 산정하여 적용하십시오.<br>'
+    +'본 프로그램 제작자 및 더모이건축사사무소는 본 계산 결과에 대한 법적 책임을 지지 않습니다.</div>'
+    +$('resultContent').innerHTML
+    +'<div class="disclaimer" style="margin-top:20px">출력일: '+now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate()+' · 더모이건축사사무소 · themoiarc.com</div>'
+    +'</body></html>';
+  var blob=new Blob([content],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='캐노피계산결과_'+ds+'.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$('seoulZone').addEventListener('change',applyZone);
+$('exposure').addEventListener('change',applyZone);
+$('suppType').addEventListener('change',updateSuppFields);
+$('nSup').addEventListener('change',updateSuppFields);
+$('anchorDia').addEventListener('change',updateAnchorNote);
+$('beamType').addEventListener('change',updateBeamFields);
+$('pathA').addEventListener('change',updatePathUI);
+$('pathB').addEventListener('change',updatePathUI);
+['W','D','TH'].forEach(function(id){$(id).addEventListener('input',updatePlateInfo);});
+
+/* ── 초기화 ── */
+buildMats();
+buildTypes();
+updateSuppFields();
+updateBeamFields();
+applyZone();
+updateAnchorNote();
+updatePathUI();
+
+})();
+</script>
